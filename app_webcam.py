@@ -84,7 +84,9 @@ class VideoProcessor:
             ltrb = track.to_ltrb()
             
             x1, y1, x2, y2 = map(int, ltrb)
-            color = colors[track_id % len(colors)]
+            # track_idを整数に変換してからmodulo演算
+            color_index = hash(str(track_id)) % len(colors)
+            color = colors[color_index]
             
             # バウンディングボックス描画
             cv2.rectangle(frame, (x1, y1), (x2, y2), color, 3)
